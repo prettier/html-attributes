@@ -5,6 +5,7 @@
   "autofocus",
   "class",
   "contenteditable",
+  "customelementregistry",
   "dir",
   "draggable",
   "enterkeyhint",
