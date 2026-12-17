@@ -8,6 +8,7 @@ on:
 
 jobs:
   keep-scheduled-workflow-activity:
+    if: ${{ github.event_name != 'schedule' || !github.event.repository.fork }}
     name: Keep scheduled task alive
     uses: WaterLemons2k/scheduled-workflow-activity-action/.github/workflows/reusable.yml@v2
 
@@ -15,7 +16,7 @@ jobs:
     permissions:
       pull-requests: write
       contents: write
-    if: github.event_name != 'schedule' || github.repository == 'prettier/html-attributes'
+    if: ${{ github.event_name != 'schedule' || !github.event.repository.fork }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
